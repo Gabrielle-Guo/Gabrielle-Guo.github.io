@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080c">
+  <meta name="description" content="Spatial Narrative — two interactive microteaching presentations. Who? Where? What happens?">
+  <title>Spatial Narrative — Interactive Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #06080c;
+      --panel: #0e131b;
+      --panel-2: #151c26;
+      --line: #27313e;
+      --cyan: #35e2d0;
+      --yellow: #ffe45e;
+      --purple: #d493f4;
+      --blue: #51cfea;
+      --text: #f5f7fb;
+      --muted: #95a0ad;
+      --danger: #ff7676;
+      --shadow: 0 18px 60px rgba(0,0,0,.42);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+    body { font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    button { font: inherit; }
+    .app { min-height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: radial-gradient(ellipse at 50% 44%, #111722 0, #080b11 50%, #05070a 100%); }
+    .topbar { height: 64px; flex: 0 0 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 26px; border-bottom: 1px solid rgba(53,226,208,.18); background: rgba(5,8,12,.82); backdrop-filter: blur(14px); z-index: 5; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark { width: 10px; height: 10px; border: 2px solid var(--cyan); transform: rotate(45deg); box-shadow: 0 0 16px rgba(53,226,208,.42); flex: 0 0 auto; }
+    .brand-name { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: .14em; white-space: nowrap; }
+    .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-left: 8px; }
+    .lesson-chip { border: 1px solid rgba(53,226,208,.35); color: var(--cyan); padding: 7px 11px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .tool-btn { color: #d9e0e8; background: #111720; border: 1px solid #293442; border-radius: 8px; padding: 9px 12px; font-size: 11px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: .18s ease; white-space: nowrap; }
+    .tool-btn:hover, .tool-btn[aria-pressed="true"] { color: var(--cyan); border-color: rgba(53,226,208,.7); background: #14212a; }
+    .tool-btn .key { color: #718091; font-size: 9px; margin-left: 5px; }
+    .stage-area { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 18px 26px 10px; position: relative; }
+    .stage { position: relative; width: min(calc(100vw - 52px), calc((100dvh - 152px) * 16 / 9)); aspect-ratio: 16 / 9; background: #05070a; box-shadow: var(--shadow), 0 0 0 1px rgba(53,226,208,.13); overflow: hidden; }
+    .slide-image { width: 100%; height: 100%; display: block; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+    .video-layer { position: absolute; left: 12.25%; top: 11.55%; width: 76.9%; height: 76.9%; border: 0; background: #000; }
+    .video-layer iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .video-prompt { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, rgba(5,9,14,.28), rgba(5,9,14,.72)); }
+    .play-video { border: 1px solid rgba(53,226,208,.75); color: #061014; background: var(--cyan); border-radius: 999px; padding: 14px 20px; font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 0 28px rgba(53,226,208,.25); }
+    .play-video:hover { transform: translateY(-1px); background: #76f3e6; }
+    .bottom { flex: 0 0 auto; padding: 0 26px 16px; }
+    .progress-track { height: 3px; background: #1a222d; border-radius: 99px; overflow: hidden; cursor: pointer; margin-bottom: 13px; }
+    .progress-fill { height: 100%; width: 4%; background: linear-gradient(90deg, var(--cyan), #8bf6e8); box-shadow: 0 0 12px rgba(53,226,208,.6); transition: width .22s ease; }
+    .controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+    .control-left, .control-right { display: flex; align-items: center; gap: 8px; }
+    .control-right { justify-content: flex-end; }
+    .nav-btn { width: 42px; height: 36px; display: inline-grid; place-items: center; color: var(--text); background: #121923; border: 1px solid #2a3543; border-radius: 8px; cursor: pointer; font-size: 18px; }
+    .nav-btn:hover { color: var(--cyan); border-color: var(--cyan); }
+    .nav-btn:disabled { opacity: .28; cursor: not-allowed; }
+    .slide-count { min-width: 96px; text-align: center; color: #cbd3dd; font-size: 12px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+    .slide-count strong { color: #fff; font-size: 14px; }
+    .slide-time { color: var(--muted); font-size: 11px; letter-spacing: .06em; min-width: 76px; }
+    .hint { color: #6f7d8c; font-size: 10px; letter-spacing: .04em; }
+    .notes-panel { position: fixed; z-index: 8; top: 76px; right: 18px; bottom: 82px; width: min(390px, calc(100vw - 36px)); background: rgba(13,18,26,.97); border: 1px solid #2a3745; border-radius: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; transform: translateX(calc(100% + 28px)); transition: transform .24s ease; overflow: hidden; }
+    .notes-panel.open { transform: translateX(0); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 17px 18px 13px; border-bottom: 1px solid #26313d; }
+    .panel-kicker { color: var(--cyan); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .panel-title { font-family: 'Barlow Condensed', sans-serif; font-size: 21px; line-height: 1.1; margin-top: 4px; }
+    .close-btn { border: 0; background: transparent; color: #8d9baa; font-size: 22px; cursor: pointer; padding: 3px 6px; }
+    .notes-scroll { overflow: auto; padding: 16px 18px 24px; }
+    .time-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .time-pill { color: var(--cyan); border: 1px solid rgba(53,226,208,.32); background: rgba(53,226,208,.07); padding: 6px 9px; border-radius: 7px; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .stopwatch { display: flex; align-items: center; gap: 5px; color: #b8c3cf; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .stopwatch button { background: transparent; border: 1px solid #33404e; color: #cbd4de; border-radius: 6px; padding: 4px 7px; font-size: 10px; cursor: pointer; }
+    .note-section { margin: 0 0 18px; }
+    .note-section h3 { color: #9ba8b7; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 8px; }
+    .note-section p { color: #e4e9ef; font-size: 12px; line-height: 1.7; white-space: pre-wrap; margin: 0; }
+    .note-section.script p { font-size: 13px; line-height: 1.75; color: #f4f6f8; }
+    .empty-note { color: #768392; font-size: 12px; line-height: 1.6; }
+    .overview { position: fixed; inset: 0; z-index: 12; display: none; background: rgba(3,5,8,.94); backdrop-filter: blur(12px); padding: 24px; overflow: auto; }
+    .overview.open { display: block; }
+    .overview-head { display: flex; align-items: center; justify-content: space-between; max-width: 1440px; margin: 0 auto 20px; }
+    .overview-title { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; letter-spacing: .06em; }
+    .overview-grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .thumb { text-align: left; background: #0d131b; border: 1px solid #273441; border-radius: 9px; padding: 7px; color: #dfe6ee; cursor: pointer; transition: .16s ease; }
+    .thumb:hover, .thumb.active { border-color: var(--cyan); transform: translateY(-2px); }
+    .thumb img { width: 100%; aspect-ratio: 16/9; display: block; object-fit: cover; background: #000; border-radius: 4px; }
+    .thumb-meta { display: flex; justify-content: space-between; gap: 8px; padding: 8px 3px 2px; font-size: 10px; }
+    .thumb-meta span:last-child { color: #8290a0; white-space: nowrap; }
+    .mobile-label { display: none; }
+    @media (max-width: 760px) {
+      body { overflow: hidden; }
+      .topbar { height: 54px; flex-basis: 54px; padding: 0 12px; gap: 8px; }
+      .brand-name { font-size: 16px; }
+      .brand-sub { display: none; }
+      .lesson-chip { font-size: 8px; padding: 6px 8px; }
+      .top-actions { gap: 5px; }
+      .tool-btn { padding: 8px 9px; font-size: 10px; }
+      .tool-btn .key { display: none; }
+      .stage-area { padding: 10px 0 4px; }
+      .stage { width: 100vw; max-width: calc((100dvh - 150px) * 16 / 9); box-shadow: none; }
+      .bottom { padding: 0 12px 10px; }
+      .controls { grid-template-columns: auto 1fr auto; gap: 8px; }
+      .control-left, .control-right { gap: 5px; }
+      .nav-btn { width: 36px; height: 34px; }
+      .slide-count { min-width: 65px; font-size: 10px; }
+      .slide-count strong { font-size: 12px; }
+      .slide-time { min-width: auto; font-size: 9px; }
+      .hint { display: none; }
+      .notes-panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 72dvh; transform: translateY(calc(100% + 18px)); border-radius: 13px; }
+      .notes-panel.open { transform: translateY(0); }
+      .panel-head { padding: 13px 15px 10px; }
+      .notes-scroll { padding: 13px 15px 18px; }
+      .overview { padding: 14px; }
+      .overview-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+      .overview-title { font-size: 23px; }
+    }
+    @media (max-height: 520px) and (min-width: 761px) {
+      .topbar { height: 48px; flex-basis: 48px; }
+      .stage-area { padding: 5px 15px; }
+      .stage { width: min(calc(100vw - 30px), calc((100dvh - 105px) * 16 / 9)); }
+      .bottom { padding-bottom: 7px; }
+      .notes-panel { top: 55px; bottom: 56px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"></span><div><span class="brand-name">SPATIAL NARRATIVE</span><span class="brand-sub">Who · Where · What happens?</span></div></div>
+    <div class="lesson-chip" id="lessonChip">Microteaching 1</div>
+    <div class="top-actions">
+      <button class="tool-btn" id="notesToggle" aria-pressed="false" title="Presenter notes (N)">Notes <span class="key">N</span></button>
+      <button class="tool-btn" id="overviewToggle" title="Slide overview (O)">Overview <span class="key">O</span></button>
+      <button class="tool-btn" id="fullscreenToggle" title="Fullscreen (F)">Fullscreen <span class="key">F</span></button>
+    </div>
+  </header>
+  <main class="stage-area">
+    <div class="stage" id="stage" aria-label="Presentation slide">
+      <img class="slide-image" id="slideImage" src="assets/slides/slide-01.webp" alt="Spatial Narrative — slide 1" draggable="false">
+      <div class="video-layer" id="videoLayer" hidden></div>
+    </div>
+  </main>
+  <footer class="bottom">
+    <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuemax="25" aria-valuenow="1"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="controls">
+      <div class="control-left">
+        <button class="nav-btn" id="prevBtn" aria-label="Previous slide" title="Previous slide (←)">←</button>
+        <span class="hint">← → / SPACE</span>
+      </div>
+      <div class="slide-count"><strong id="currentNum">01</strong> <span style="color:#6f7d8c">/</span> <span id="totalNum">25</span></div>
+      <div class="control-right">
+        <span class="slide-time" id="slideTime">0:00–0:25</span>
+        <button class="nav-btn" id="nextBtn" aria-label="Next slide" title="Next slide (→)">→</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<aside class="notes-panel" id="notesPanel" aria-label="Presenter notes" aria-hidden="true">
+  <div class="panel-head">
+    <div><div class="panel-kicker">Presenter view · <span id="noteSlideNumber">Slide 01</span></div><div class="panel-title" id="noteTitle">Title and welcome</div></div>
+    <button class="close-btn" id="notesClose" aria-label="Close notes">×</button>
+  </div>
+  <div class="notes-scroll" id="notesContent">
+    <div class="empty-note">Loading speaker notes…</div>
+  </div>
+</aside>
+
+<section class="overview" id="overview" aria-label="Slide overview">
+  <div class="overview-head"><div class="overview-title">SLIDE OVERVIEW</div><button class="tool-btn" id="overviewClose">Close ×</button></div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</section>
+
+<script>
+(() => {
+  const TOTAL = 25;
+  const $ = (id) => document.getElementById(id);
+  const state = { index: 0, notesOpen: false, overviewOpen: false, notes: [], timerSeconds: 0, timerRunning: false, timerHandle: null };
+  const imagePath = (i) => `assets/slides/slide-${String(i + 1).padStart(2, '0')}.webp`;
+  const pad = (n) => String(n).padStart(2, '0');
+  const stage = $('stage');
+
+  function currentNote() { return state.notes[state.index] || {}; }
+  function setNotesOpen(open) {
+    state.notesOpen = open;
+    $('notesPanel').classList.toggle('open', open);
+    $('notesPanel').setAttribute('aria-hidden', String(!open));
+    $('notesToggle').setAttribute('aria-pressed', String(open));
+  }
+  function setOverviewOpen(open) {
+    state.overviewOpen = open;
+    $('overview').classList.toggle('open', open);
+    if (open) renderOverview();
+  }
+  function formatTimer(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return `${pad(m)}:${pad(s)}`;
+  }
+  function renderNoteText(text) {
+    if (!text) return '';
+    const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return safe.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline">$1</a>');
+  }
+  function renderNotes() {
+    const n = currentNote();
+    $('noteSlideNumber').textContent = `Slide ${pad(state.index + 1)}`;
+    $('noteTitle').textContent = n.title || `Slide ${state.index + 1}`;
+    const blocks = [
+      ['TEACHER SCRIPT', n.script, 'script'],
+      ['ACTION / STAGE DIRECTIONS', n.actions, ''],
+      ['POSSIBLE STUDENT RESPONSE', n.responses, ''],
+      ['TEACHING PURPOSE', n.purpose, '']
+    ].filter((x) => x[1]);
+    const stopwatch = `<div class="time-row"><span class="time-pill">${n.time || 'PRESENTER NOTES'}</span><div class="stopwatch"><span id="timerReadout">${formatTimer(state.timerSeconds)}</span><button id="timerToggle">${state.timerRunning ? 'Pause' : 'Start'}</button><button id="timerReset">Reset</button></div></div>`;
+    const body = blocks.length ? blocks.map(([title, text, cls]) => `<section class="note-section ${cls}"><h3>${title}</h3><p>${renderNoteText(text)}</p></section>`).join('') : '<p class="empty-note">No presenter notes are available for this slide.</p>';
+    $('notesContent').innerHTML = stopwatch + body;
+    $('timerToggle').addEventListener('click', toggleTimer);
+    $('timerReset').addEventListener('click', resetTimer);
+  }
+  function updateSlide() {
+    const i = state.index;
+    const n = currentNote();
+    $('slideImage').src = imagePath(i);
+    $('slideImage').alt = `${n.title || 'Spatial Narrative'} — slide ${i + 1}`;
+    $('currentNum').textContent = pad(i + 1);
+    $('totalNum').textContent = TOTAL;
+    $('slideTime').textContent = n.time || '';
+    $('lessonChip').textContent = i < 12 ? 'Microteaching 1' : 'Microteaching 2';
+    $('progressFill').style.width = `${((i + 1) / TOTAL) * 100}%`;
+    $('progressTrack').setAttribute('aria-valuenow', String(i + 1));
+    $('prevBtn').disabled = i === 0;
+    $('nextBtn').disabled = i === TOTAL - 1;
+    renderNotes();
+    renderVideo();
+    document.title = `${n.title || 'Slide ' + (i + 1)} · Spatial Narrative`;
+  }
+  function renderVideo() {
+    const layer = $('videoLayer');
+    if (state.index !== 8) { layer.hidden = true; layer.innerHTML = ''; return; }
+    layer.hidden = false;
+    layer.innerHTML = `<div class="video-prompt"><button class="play-video" id="playVideo">▶ Play the video</button></div>`;
+    $('playVideo').addEventListener('click', () => {
+      layer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/jPhuefvauuk?autoplay=1&rel=0" title="Dying Light — Zombie Parkour POV by Ampisound" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    });
+  }
+  function goTo(index) {
+    state.index = Math.max(0, Math.min(TOTAL - 1, index));
+    updateSlide();
+    if (state.overviewOpen) renderOverview();
+  }
+  function renderOverview() {
+    const grid = $('overviewGrid');
+    grid.innerHTML = state.notes.map((n, i) => `<button class="thumb ${i === state.index ? 'active' : ''}" data-index="${i}" aria-label="Go to slide ${i + 1}"><img loading="lazy" src="${imagePath(i)}" alt=""><span class="thumb-meta"><span>${pad(i + 1)} · ${n.title || 'Slide ' + (i + 1)}</span><span>${n.time || ''}</span></span></button>`).join('');
+    grid.querySelectorAll('.thumb').forEach((btn) => btn.addEventListener('click', () => { goTo(Number(btn.dataset.index)); setOverviewOpen(false); }));
+  }
+  function toggleTimer() {
+    if (state.timerRunning) {
+      clearInterval(state.timerHandle); state.timerHandle = null; state.timerRunning = false;
+    } else {
+      state.timerRunning = true;
+      state.timerHandle = setInterval(() => { state.timerSeconds += 1; const readout = $('timerReadout'); if (readout) readout.textContent = formatTimer(state.timerSeconds); }, 1000);
+    }
+    renderNotes();
+  }
+  function resetTimer() {
+    state.timerSeconds = 0;
+    if (state.timerRunning) { clearInterval(state.timerHandle); state.timerRunning = false; state.timerHandle = null; }
+    renderNotes();
+  }
+
+  $('prevBtn').addEventListener('click', () => goTo(state.index - 1));
+  $('nextBtn').addEventListener('click', () => goTo(state.index + 1));
+  $('notesToggle').addEventListener('click', () => setNotesOpen(!state.notesOpen));
+  $('notesClose').addEventListener('click', () => setNotesOpen(false));
+  $('overviewToggle').addEventListener('click', () => setOverviewOpen(true));
+  $('overviewClose').addEventListener('click', () => setOverviewOpen(false));
+  $('fullscreenToggle').addEventListener('click', async () => {
+    try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch (_) {}
+  });
+  $('progressTrack').addEventListener('click', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    goTo(Math.floor(((e.clientX - rect.left) / rect.width) * TOTAL));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if (state.overviewOpen) { if (e.key === 'Escape') setOverviewOpen(false); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(state.index + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(state.index - 1); }
+    else if (e.key === 'Home') goTo(0);
+    else if (e.key === 'End') goTo(TOTAL - 1);
+    else if (e.key.toLowerCase() === 'n') setNotesOpen(!state.notesOpen);
+    else if (e.key.toLowerCase() === 'o') setOverviewOpen(true);
+    else if (e.key.toLowerCase() === 'f') $('fullscreenToggle').click();
+    else if (e.key === 'Escape') setNotesOpen(false);
+  });
+  let touchStartX = null;
+  stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 55) goTo(state.index + (dx < 0 ? 1 : -1));
+    touchStartX = null;
+  }, {passive:true});
+
+  fetch('assets/notes.json').then(r => r.json()).then(data => { state.notes = data; updateSlide(); }).catch(() => { state.notes = Array.from({length:TOTAL}, (_, i) => ({slide:i+1,title:`Slide ${i+1}`})); updateSlide(); });
+})();
+</script>
+</body>
+</html>
