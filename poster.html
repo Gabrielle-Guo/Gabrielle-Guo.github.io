@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Xinghe Guo — Candidacy Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1240px;
+    height: 1754px;
+    background: #f6f1e4;
+    font-family: "Lora", Georgia, serif;
+    color: #1f2a3c;
+  }
+  .display { font-family: "Playfair Display", Georgia, serif; }
+
+  .poster {
+    width: 1240px;
+    height: 1754px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    background: #1f3a5f;
+    color: #f6f1e4;
+    padding: 22px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .body-pad { padding: 44px 64px 0; flex: 1; }
+
+  .masthead { text-align: center; margin-bottom: 30px; }
+  .masthead .eyebrow {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a13d2c;
+    margin-bottom: 10px;
+  }
+  .masthead h1 {
+    font-size: 86px;
+    line-height: 1;
+    color: #1f3a5f;
+    margin-bottom: 10px;
+  }
+  .masthead .tagline {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 30px;
+    color: #a13d2c;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 46px;
+    margin-top: 36px;
+  }
+
+  .photo-frame {
+    border: 3px solid #1f3a5f;
+    padding: 8px;
+    background: #f6f1e4;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+  }
+  .ribbon {
+    margin-top: 12px;
+    background: #a13d2c;
+    color: #f6f1e4;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px;
+  }
+
+  .glance {
+    margin-top: 18px;
+    border: 1px solid #d9cfb8;
+    background: #efe6d3;
+    padding: 18px 20px;
+  }
+  .glance-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1f3a5f;
+    border-bottom: 1px solid #d9cfb8;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .glance dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 17px; }
+  .glance dt { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #93917f; white-space: nowrap; }
+
+  .intro-text {
+    font-size: 22px;
+    line-height: 1.55;
+    color: #40453f;
+  }
+  .intro-text .kw { color: #a13d2c; font-weight: 600; }
+
+  h2.section {
+    font-size: 36px;
+    color: #1f3a5f;
+    margin: 30px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 4px solid #a13d2c;
+    display: inline-block;
+  }
+
+  .contribute-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 40px;
+  }
+  .contribute-item {
+    font-size: 19px;
+    line-height: 1.4;
+    color: #40453f;
+    padding-left: 22px;
+    position: relative;
+  }
+  .contribute-item::before { content: "—"; position: absolute; left: 0; color: #a13d2c; font-weight: 700; }
+  .contribute-item strong { color: #1f2a3c; }
+
+  .exp-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .exp-chip {
+    font-size: 16px;
+    background: #efe6d3;
+    border: 1px solid #d9cfb8;
+    color: #40453f;
+    padding: 7px 14px;
+    white-space: nowrap;
+  }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    font-size: 15px;
+    background: #efe6d3;
+    border: 1px solid #d9cfb8;
+    color: #40453f;
+    padding: 5px 13px;
+  }
+
+  .footer {
+    margin-top: auto;
+    background: #1f3a5f;
+    color: #f6f1e4;
+    padding: 26px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer .email {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    font-weight: 700;
+  }
+  .footer .site {
+    font-size: 18px;
+    opacity: 0.85;
+  }
+  .footer .note {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="topbar">
+      <span>Board of the Faculty of Architecture · HKU</span>
+      <span>Election 2027</span>
+    </div>
+
+    <div class="body-pad">
+      <div class="masthead">
+        <div class="eyebrow">Autobiographical Statement &amp; Candidacy</div>
+        <h1 class="display">Xinghe Guo</h1>
+        <div class="tagline">Candidate for Postgraduate Student Member, 2027</div>
+      </div>
+
+      <div class="main-grid">
+        <div>
+          <div class="photo-frame">
+            <img src="assets/profile.jpg" alt="Xinghe Guo">
+          </div>
+          <div class="ribbon">2027 Candidate</div>
+          <div class="glance">
+            <div class="glance-title">At a Glance</div>
+            <dl>
+              <dt>Office</dt><dd>Postgraduate Student Member, Board of the Faculty of Architecture</dd>
+              <dt>Term</dt><dd>1 Jan – 31 Dec 2027</dd>
+              <dt>Current Role</dt><dd>PhD Student, Dept. of Architecture, HKU</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div>
+          <p class="intro-text">
+            Hi, I'm Xinghe — a PhD student in the Department of Architecture at HKU. I'm standing
+            for one of the three <span class="kw">postgraduate student seats</span> on the Board
+            of the Faculty of Architecture, and I'd be glad to have your
+            <span class="kw">nomination</span> and your <span class="kw">support</span> when it
+            goes to a vote.
+          </p>
+          <h2 class="section display">Why I Am Standing</h2>
+          <p class="intro-text">
+            Postgraduate students deserve a <span class="kw">direct, dependable voice</span> in how
+            the Faculty is run. Having studied and worked across
+            <span class="kw">HKU, Aalto University, and ETH Zürich</span>, I want to bring that
+            same <span class="kw">clarity and accountability</span> to our Board.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section display">What I Hope to Contribute</h2>
+      <div class="contribute-grid">
+        <div class="contribute-item"><strong>A direct channel to the Board</strong> — relaying concerns and explaining decisions back in plain language.</div>
+        <div class="contribute-item"><strong>Stronger support for research students</strong> — better studio/lab access and clearer funding information.</div>
+        <div class="contribute-item"><strong>An international benchmark</strong> — applying lessons from HKU, Aalto, and ETH Zürich.</div>
+        <div class="contribute-item"><strong>A Faculty that keeps pace</strong> — advocating for computational design, sustainable construction, and emerging methods.</div>
+      </div>
+
+      <h2 class="section display">Experience</h2>
+      <div class="exp-row">
+        <span class="exp-chip">PhD Student, Architecture — HKU (2026–)</span>
+        <span class="exp-chip">M.A. Architecture, Landscape &amp; Interior Architecture — Aalto University (2021–2023)</span>
+        <span class="exp-chip">Exchange, Architecture (D-ARCH) — ETH Zürich (2022–2023)</span>
+        <span class="exp-chip">Teaching Assistant, Building Technology II — HKU</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Narrative Architecture</span>
+        <span class="tag">Sustainable Timber Structures</span>
+        <span class="tag">AI-Driven &amp; Computational Design</span>
+        <span class="tag">Immersive / Virtual Spatial Perception</span>
+        <span class="tag">Child-Friendly Urban Design</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>
+        <div class="email">u3013908@connect.hku.hk</div>
+        <div class="note">Autobiographical data provided for distribution to electors in accordance with the Regulations and Procedures for Casting of Votes by Personal Ballot.</div>
+      </div>
+      <div class="site">gabrielle-guo.github.io</div>
+    </div>
+  </div>
+</body>
+</html>
