@@ -190,6 +190,30 @@
     opacity: 0.7;
     margin-top: 4px;
   }
+  .footer .qr-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .footer .qr-box {
+    background: #f6f1e4;
+    padding: 8px;
+    width: 86px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer .qr-box img { width: 100%; height: 100%; display: block; }
+  .footer .qr-caption {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: right;
+    max-width: 120px;
+    line-height: 1.3;
+  }
 </style>
 </head>
 <body>
@@ -267,9 +291,12 @@
     <div class="footer">
       <div>
         <div class="email">u3013908@connect.hku.hk</div>
-        <div class="note">Autobiographical data provided for distribution to electors in accordance with the Regulations and Procedures for Casting of Votes by Personal Ballot.</div>
+        <div class="note">gabrielle-guo.github.io · Autobiographical data provided for distribution to electors in accordance with the Regulations and Procedures for Casting of Votes by Personal Ballot.</div>
       </div>
-      <div class="site">gabrielle-guo.github.io</div>
+      <div class="qr-block">
+        <div class="qr-caption">Scan to view<br>full platform</div>
+        <div class="qr-box"><img src="assets/qr-code.svg" alt="QR code to gabrielle-guo.github.io"></div>
+      </div>
     </div>
   </div>
 </body>
